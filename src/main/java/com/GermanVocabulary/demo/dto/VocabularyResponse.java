@@ -1,4 +1,4 @@
-package com.instaanalytics.demo.dto;
+package com.GermanVocabulary.demo.dto;
 
 import lombok.Data;
 import lombok.Builder;
@@ -13,10 +13,10 @@ import java.util.Set;
 @AllArgsConstructor 
 public class VocabularyResponse {
     
-    private String wrot;
+    private String wort;
     private String niveau;
     private String definition;
-    private String beispel;
+    private String beispiel;
 
 
 }

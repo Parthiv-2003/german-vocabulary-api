@@ -1,10 +1,11 @@
-package com.instaanalytics.demo.controller;
-
-import com.instaanalytics.demo.dto.VocabularyResponse;
-import com.instaanalytics.demo.service.GermanVocabularyService;
+package com.GermanVocabulary.demo.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import com.GermanVocabulary.demo.dto.VocabularyResponse;
+import com.GermanVocabulary.demo.service.GermanVocabularyService;
+
 import java.util.List;
 @RestController 
 @RequestMapping("/api/deutsch")

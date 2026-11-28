@@ -1,7 +1,8 @@
-package com.instaanalytics.demo.service;
+package com.GermanVocabulary.demo.service;
 
-import com.instaanalytics.demo.dto.VocabularyResponse;
 import org.springframework.stereotype.Service;
+
+import com.GermanVocabulary.demo.dto.VocabularyResponse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,7 @@ public class GermanVocabularyService {
       new VocabularyResponse("das Wasser", "Easy", "Ein farbloses, klares Getränk, das man zum Leben braucht.", "Ich trinke jeden Tag viel Wasser."),
         new VocabularyResponse("die Sonne", "Easy", "Der helle Stern am Himmel, der Licht und Wärme gibt.", "Heute scheint die Sonne den ganzen Tag."),
         new VocabularyResponse("das Haus", "Easy", "Ein Gebäude, in dem Menschen wohnen.", "Wir wohnen in einem schönen Haus mit Garten."),
-        new VocabularyResponse("essen", "Hunger haben", "feste Nahrung zu sich nehmen, um zu überleben.", "Um 13 Uhr essen wir zu Mittag."),
+        new VocabularyResponse("essen", "Easy", "feste Nahrung zu sich nehmen, um zu überleben.", "Um 13 Uhr essen wir zu Mittag."),
         new VocabularyResponse("schlafen", "Easy", "Sich ausruhen, während die Augen geschlossen sind und der Körper ruht.", "Nachts schlafe ich acht Stunden."),
 
         // --- A1 LEVEL (Anfänger / Goethe A1) ---
