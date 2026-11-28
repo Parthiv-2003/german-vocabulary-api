@@ -14,6 +14,7 @@ import java.util.Set;
 public class VocabularyResponse {
     
     private String wort;
+    private String symbol;
     private String niveau;
     private String definition;
     private String beispiel;

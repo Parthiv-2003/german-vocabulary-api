@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -81,7 +82,8 @@
             transition: all 0.2s ease;
         }
 
-        .filter-btn:hover, .filter-btn.active {
+        .filter-btn:hover,
+        .filter-btn.active {
             color: #0f1115;
             background: var(--accent);
             border-color: var(--accent);
@@ -157,43 +159,50 @@
             border-radius: 0 6px 6px 0;
             font-style: italic;
         }
+
+        .visual-cue {
+            display: inline-block;
+            font-size: 1.5rem;
+            line-height: 1;
+            margin-bottom: 0.35rem;
+        }
     </style>
 </head>
+
 <body>
-<div class="container">
-    <header>
-        <div>
-            <h1>Deutsch <span>Wortschatz</span></h1>
-            <p class="subtitle">Einsprachig lernen — von Easy bis Goethe A1</p>
-        </div>
-
-        <nav class="filters">
-            <a th:href="@{/}"
-               th:classappend="${selectedNiveau == 'ALL'} ? 'active'"
-               class="filter-btn">Alle</a>
-            <a th:href="@{/(niveau='Easy')}"
-               th:classappend="${selectedNiveau == 'Easy'} ? 'active'"
-               class="filter-btn">Easy</a>
-            <a th:href="@{/(niveau='A1')}"
-               th:classappend="${selectedNiveau == 'A1'} ? 'active'"
-               class="filter-btn">A1</a>
-        </nav>
-    </header>
-
-    <main class="grid">
-        <article class="card" th:each="item : ${words}">
+    <div class="container">
+        <header>
             <div>
-                <div class="card-header">
-                    <h2 class="word" th:text="${item.wort}">das Wasser</h2>
-                    <span class="badge"
-                          th:text="${item.niveau}"
-                          th:classappend="${item.niveau == 'Easy'} ? 'badge-easy' : 'badge-a1'">Easy</span>
-                </div>
-                <p class="definition" th:text="${item.definition}">Definition auf Deutsch.</p>
+                <h1>Deutsch <span>Wortschatz</span></h1>
+                <p class="subtitle">Einsprachig lernen — von Easy bis Goethe A1</p>
             </div>
-            <p class="example" th:text="'„' + ${item.beispiel} + '“'">„Beispielsatz.“</p>
-        </article>
-    </main>
-</div>
+
+            <nav class="filters">
+                <a th:href="@{/}" th:classappend="${selectedNiveau == 'ALL'} ? 'active'" class="filter-btn">Alle</a>
+                <a th:href="@{/(niveau='Easy')}" th:classappend="${selectedNiveau == 'Easy'} ? 'active'"
+                    class="filter-btn">Easy</a>
+                <a th:href="@{/(niveau='A1')}" th:classappend="${selectedNiveau == 'A1'} ? 'active'"
+                    class="filter-btn">A1</a>
+            </nav>
+        </header>
+
+        <main class="grid">
+            <article class="card" th:each="item : ${words}">
+                <div>
+                    <div class="card-header">
+                        <div>
+                            <span class="visual-cue" th:text="${item.symbol}" aria-hidden="true">💧</span>
+                            <h2 class="word" th:text="${item.wort}">das Wasser</h2>
+                        </div>
+                        <span class="badge" th:text="${item.niveau}"
+                            th:classappend="${item.niveau == 'Easy'} ? 'badge-easy' : 'badge-a1'">Easy</span>
+                    </div>
+                    <p class="definition" th:text="${item.definition}">Definition auf Deutsch.</p>
+                </div>
+                <p class="example" th:text="'„' + ${item.beispiel} + '“'">„Beispielsatz.“</p>
+            </article>
+        </main>
+    </div>
 </body>
+
 </html>
